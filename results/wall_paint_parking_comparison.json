@@ -1,0 +1,41 @@
+{
+  "before": {
+    "approach_seconds": 11.92,
+    "reach_start_seconds": 16.96,
+    "shoulder_yaw_abs_peak_deg": 134.76912865050255,
+    "wrist_roll_min_margin_deg": 1.6613811649458696,
+    "all_arm_min_margin_deg": 1.6613811649458696,
+    "coverage": 1.0,
+    "max_contact_force_N": 4.882551811766894,
+    "min_joint_margin_deg": [
+      35.48705115586964,
+      31.54795474914104,
+      15.231222114746975,
+      31.440598668597747,
+      1.6613811649458696
+    ]
+  },
+  "after": {
+    "approach_seconds": 4.74,
+    "reach_start_seconds": 9.46,
+    "shoulder_yaw_abs_peak_deg": 63.422448938254,
+    "wrist_roll_min_margin_deg": 35.58621198063252,
+    "all_arm_min_margin_deg": 35.58621198063252,
+    "coverage": 1.0,
+    "max_contact_force_N": 6.312042758407347,
+    "min_joint_margin_deg": [
+      84.86308059010035,
+      56.78314700989619,
+      86.57790182699551,
+      70.6451233448078,
+      35.58621198063252
+    ]
+  },
+  "joint_names": [
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint"
+  ]
+}

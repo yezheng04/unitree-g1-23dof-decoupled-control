@@ -25,6 +25,18 @@
       "path": "videos/duet_22000_locomotion.mp4",
       "sha256": "ab0f0b60fbaf1eefe068f7ca39e9b1217646ba39f6ce2633462d03c9141b85b6",
       "bytes": 22522866
+    },
+    {
+      "path": "videos/wall_paint_1.mp4",
+      "sha256": "024faa8ed2c875c73870d3b5dea73749c2c6e0e4b952b26e35fe52683d12a263",
+      "bytes": 34734098,
+      "release_url": "https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint"
+    },
+    {
+      "path": "videos/wall_paint_2.mp4",
+      "sha256": "e31eefe491588f3abaa475e11d05c664fd24dce6bf0350112820c52b8711e56b",
+      "bytes": 34878012,
+      "release_url": "https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint"
     }
   ]
 }

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "g1-23dof-isaaclab-portfolio"
-version = "0.1.0"
-description = "G1 23DoF locomotion and arm-disturbance control in Isaac Lab"
+version = "0.2.0"
+description = "G1 23DoF decoupled locomotion in Isaac Lab and mobile wall painting in MuJoCo"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 license = "Apache-2.0 AND BSD-3-Clause"

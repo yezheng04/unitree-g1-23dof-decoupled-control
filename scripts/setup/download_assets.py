@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--videos", action="store_true", help="Also download all three full videos")
+    parser.add_argument("--videos", action="store_true", help="Also download locomotion, height, arm-motion and wall-painting videos")
     args = parser.parse_args()
     subprocess.run([sys.executable, str(ROOT / "scripts/setup/fetch_robot_assets.py")], check=True)
     manifest = json.loads((ROOT / "scripts/setup/release_assets.json").read_text())
@@ -23,7 +23,8 @@ def main():
         if dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest() == row["sha256"]:
             print("Verified", row["path"], flush=True)
             continue
-        url = f"{manifest['release_url']}/{dest.name}"
+        release_url = row.get("release_url", manifest["release_url"])
+        url = f"{release_url}/{dest.name}"
         with urlopen(Request(url, headers={"User-Agent": "g1-project-assets"}), timeout=90) as response:
             data = response.read()
         if len(data) != row["bytes"] or hashlib.sha256(data).hexdigest() != row["sha256"]:

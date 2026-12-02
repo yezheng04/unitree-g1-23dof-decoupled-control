@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — continuous wall painting, 2026-12-02
+
+- Add reachability-based standing-distance planning, lateral repositioning and continuous squatting strokes over a 60 × 48 cm region with a 20 cm roller.
+- Add right-arm IK, roller-axis tracking, normal-force/tangential-position control and contact-aware coverage, using the existing checkpoint 22000.
+- Publish both full simulation videos, a README preview, reproduction commands and optional checked video downloads.
+- Add coverage, controller and MuJoCo integration tests; retain the earlier tiled mode for comparison.
+
 ## Deployment tools — 2026-10-23
 
 - Add normalized TorchScript export, MuJoCo physics deployment and an experimental G1 EDU 23DoF HG DDS controller.

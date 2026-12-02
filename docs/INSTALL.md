@@ -18,7 +18,7 @@ python -m pip install -r requirements-runtime.txt -e .
 python scripts/setup/download_assets.py
 ```
 
-The clone includes all project source code. The download script fetches the robot assets and **checkpoint 22000** with its metadata. Full videos are optional: use `python scripts/setup/download_assets.py --videos` or download them from the [Release](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.1.0-22000).
+The clone includes all project source code. The download script fetches the robot assets and **checkpoint 22000** with its metadata. Full locomotion and wall-painting videos are optional: use `python scripts/setup/download_assets.py --videos` or choose files from [Downloads](ARTIFACTS.md).
 
 ## Training and playback
 

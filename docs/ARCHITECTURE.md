@@ -1,5 +1,26 @@
 # Architecture and migration decisions
 
+## Mobile wall-painting deployment
+
+The MuJoCo demo reuses checkpoint 22000 for the legs and waist. A task controller selects reachable standing positions, issues velocity/height commands and drives the five right-arm joints with IK and hybrid force/position control. The roller follows continuous downward strokes while the body squats; it leaves the wall before the robot stands and moves to the next column.
+
+```mermaid
+flowchart TD
+    A[Paint region and robot model] --> B[Reachability and standing-position planning]
+    B --> C[Task state machine]
+    C --> D[Velocity and height commands]
+    D --> E[Checkpoint 22000: legs and waist]
+    C --> F[Brush trajectory and 3 N force target]
+    F --> G[Right-arm IK and hybrid force/position control]
+    E --> H[MuJoCo robot and roller contact]
+    G --> H
+    H --> I[Pose, velocity, contact force and coverage]
+    I --> C
+    I --> G
+```
+
+Wall geometry, brush pose and contact force currently come from simulation; coverage is computed from contact geometry. Camera perception and hardware force estimation are not part of this demo. See [wall-painting commands and code map](WALL_PAINT.md).
+
 ## 6. 代码知识图谱
 
 ```mermaid

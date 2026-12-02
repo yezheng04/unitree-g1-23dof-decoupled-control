@@ -2,17 +2,29 @@
 
 The evaluated **checkpoint 22000** and all three full demonstration videos are published in the [GitHub Release](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.1.0-22000). The training code is included in the repository and the release's Source code archives; start with [train_duet.py](../scripts/rsl_rl/train_duet.py).
 
+The latest **continuous wall-painting demo** is published separately in [v0.2.0-wall-paint](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.2.0-wall-paint), using the same checkpoint 22000.
+
 ## Download script
 
 From the repository root, fetch robot assets and checkpoint 22000:
 
 ```bash
 python scripts/setup/download_assets.py
-# Optional: also download the three full videos
+# Optional: also download all five full videos, including both wall-painting views
 python scripts/setup/download_assets.py --videos
 ```
 
 Files are checked against SHA256 hashes; existing matching files are reused.
+
+## Wall-painting videos
+
+| File | Content |
+|---|---|
+| [wall_paint_1.mp4](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_1.mp4) | Complete simulation with contact force and coverage display |
+| [wall_paint_2.mp4](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_2.mp4) | The same run with an overhead map |
+| [SHA256SUMS](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/SHA256SUMS) | Checksums for both videos and the run record |
+
+Both videos are **149.52 seconds**, 1280×720 at 25 fps, showing the complete run at **2× speed**. The download script stores them in `artifacts/videos/`. See [demo commands](WALL_PAINT.md) to reproduce the simulation.
 
 ## Downloads
 

@@ -15,7 +15,7 @@ from .common import Contract, JOINT_NAMES, Policy, ROOT, pelvis_imu, sha256
 from .safety import guarded_target
 
 
-def build_model(contract, mjcf, dt=.002):
+def build_model(contract, mjcf, dt=.002, *, scene_builder=None):
     mjcf = Path(mjcf).resolve()
     if sha256(mjcf) != contract.data['mjcf_sha256']:
         raise ValueError('MJCF differs from the exported contract')
@@ -37,6 +37,8 @@ def build_model(contract, mjcf, dt=.002):
                  ('left_elbow_link', 'left_wrist_roll_rubber_hand'),
                  ('right_elbow_link', 'right_wrist_roll_rubber_hand')]:
         ET.SubElement(contact, 'exclude', body1=a, body2=b)
+    if scene_builder is not None:
+        scene_builder(xml)
     model = mujoco.MjModel.from_xml_string(ET.tostring(xml, encoding='unicode'))
     ids = np.array([model.joint(n).id for n in JOINT_NAMES])
     qadr, dadr = model.jnt_qposadr[ids], model.jnt_dofadr[ids]

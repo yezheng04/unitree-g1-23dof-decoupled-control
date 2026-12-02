@@ -1,8 +1,20 @@
-# G1 23DoF Locomotion & Arm-Disturbance Control
+# G1 23DoF Decoupled Control & Wall Painting
 
-An Isaac Lab / PhysX implementation of flat-ground locomotion and decoupled arm-disturbance training for the Unitree G1 23DoF robot.
+An Isaac Lab / PhysX implementation of flat-ground locomotion and decoupled arm-disturbance training for the Unitree G1 23DoF robot, with a MuJoCo mobile wall-painting demo using checkpoint 22000.
 
 [中文说明](README.zh-CN.md) · [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md)
+
+## Continuous wall painting
+
+A **20 cm roller** paints a **60 × 48 cm** region in continuous downward strokes. The robot squats while painting, then withdraws the roller, stands and moves to the next column. Reachability planning selects the standing distance; real-time arm IK and hybrid force/position control maintain the roller trajectory and approximately **3 N** of normal contact force. The locomotion policy is unchanged.
+
+[![Continuous wall painting while squatting in MuJoCo](docs/media/wall_paint.png)](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.2.0-wall-paint)
+
+[Full video](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_1.mp4) · [Full video with overhead map](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_2.mp4) · [Run the demo](docs/WALL_PAINT.md)
+
+Both videos show the complete simulation at **2× playback speed** (1280×720, 25 fps). Wall geometry, robot pose and contact force come from MuJoCo; this demo does not use camera input and has not been deployed on hardware.
+
+## Locomotion preview
 
 ![Recorded IsaacLab policy replay at checkpoint 22000](docs/media/demo.gif)
 
@@ -44,7 +56,7 @@ python -m pip install -r requirements-runtime.txt -e .
 python scripts/setup/download_assets.py
 ```
 
-The clone includes all project source code. The download script fetches the robot assets and **checkpoint 22000** with its metadata. Full videos are optional: use `python scripts/setup/download_assets.py --videos` or download them from the [Release](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.1.0-22000).
+The clone includes all project source code. The download script fetches the robot assets and **checkpoint 22000** with its metadata. Full videos, including both wall-painting views, are optional: use `python scripts/setup/download_assets.py --videos` or select individual files in [Downloads](docs/ARTIFACTS.md).
 
 ## Training
 
@@ -82,13 +94,15 @@ scripts/
   rsl_rl/                        # Train and play entry points
   evaluation/                    # Fixed-command evaluation and offline replay
   validation/                    # Source checks and GPU integration validation
-deploy/                          # Standalone policy export, MuJoCo and experimental HG DDS control
-docs/                            # Recipe, design, reproducibility and limitations
+deploy/                          # Policy export, MuJoCo, wall-painting controllers and HG DDS control
+docs/                            # Installation, architecture and demo guides
 results/                         # Small, sanitized evaluation and completion evidence
 licenses/                        # Retained third-party license texts
 ```
 
 ## Deploy
+
+[Mobile wall-painting demo](docs/WALL_PAINT.md): use checkpoint 22000 and a 20 cm roller to paint a 60 × 48 cm region in continuous downward strokes while squatting, standing and repositioning between columns.
 
 Standalone deployment tools support **MuJoCo sim2sim** and an **experimental G1 EDU 23DoF HG DDS controller**. Export the checkpoint with its observation normalization before deployment. Use Python 3.11; see [environment setup and full deployment guide](docs/DEPLOY.md).
 
