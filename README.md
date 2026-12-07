@@ -1,53 +1,52 @@
-# G1 23DoF Decoupled Control & Wall Painting
+<div align="center">
 
-An Isaac Lab / PhysX implementation of flat-ground locomotion and decoupled arm-disturbance training for the Unitree G1 23DoF robot, with a MuJoCo mobile wall-painting demo using checkpoint 22000.
+# G1 23DoF · Decoupled Loco-Manipulation
 
-[中文说明](README.zh-CN.md) · [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md)
+**Train locomotion in Isaac Lab. Walk, squat and paint a wall in MuJoCo.**
+
+An open-source learning project for the Unitree G1, with training code, checkpoint 22000 and reproducible demos.
+
+English · [简体中文](README.zh-CN.md)
+
+[![Source checks](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/actions/workflows/source-checks.yml/badge.svg)](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/actions/workflows/source-checks.yml) [![Release v0.2.0-wall-paint](docs/media/release.svg)](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.2.0-wall-paint) [![License: Apache-2.0 and BSD-3-Clause](docs/media/license.svg)](THIRD_PARTY_NOTICES.md)
+
+</div>
+
+[Installation](#installation) · [Run wall painting](#run-wall-painting) · [Deploy](#deploy) · [Training](#training) · [Documentation](#documentation)
 
 ## Continuous wall painting
 
-A **20 cm roller** paints a **60 × 48 cm** region in continuous downward strokes. The robot squats while painting, then withdraws the roller, stands and moves to the next column. Reachability planning selects the standing distance; real-time arm IK and hybrid force/position control maintain the roller trajectory and approximately **3 N** of normal contact force. The locomotion policy is unchanged.
+The robot starts at the upper left, **squats through each downward stroke**, then withdraws the roller, stands and moves to the next column. A **20 cm roller** covers a **60 × 48 cm** region using the existing locomotion policy.
 
-[![Continuous wall painting while squatting in MuJoCo](docs/media/wall_paint.png)](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.2.0-wall-paint)
+[![G1 squatting while painting a continuous downward stroke in MuJoCo](docs/media/wall_paint_preview.gif)](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.2.0-wall-paint)
 
-[Full video](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_1.mp4) · [Full video with overhead map](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_2.mp4) · [Run the demo](docs/WALL_PAINT.md)
+*12-second excerpt from the recorded simulation, at 2× speed. [Still frame](docs/media/wall_paint.png).*
 
-Both videos show the complete simulation at **2× playback speed** (1280×720, 25 fps). Wall geometry, robot pose and contact force come from MuJoCo; this demo does not use camera input and has not been deployed on hardware.
+**Watch the complete run:** [Painting view](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_1.mp4) · [With overhead map](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/download/v0.2.0-wall-paint/wall_paint_2.mp4)
 
-## Locomotion preview
+Both full videos are 149.52 seconds at 2× speed, 1280×720, 25 fps. Wall geometry, robot pose and contact force come from MuJoCo; this demo uses simulation state rather than camera input.
 
-![Recorded IsaacLab policy replay at checkpoint 22000](docs/media/demo.gif)
+<a id="what-this-project-demonstrates"></a>
 
-The preview shows recorded **PhysX trajectories**, rendered offline without MuJoCo simulation steps. It uses checkpoint **22000**. The evaluated model and all three full videos are available in the [checkpoint 22000 release](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.1.0-22000); see [download and extraction instructions](docs/ARTIFACTS.md).
+| Component | What it does |
+|---|---|
+| **Locomotion policy** | Controls the legs and waist with 13 actions; trained with height commands and independent arm motion. |
+| **Reachability planning** | Selects the wall distance and lateral standing positions for the painting region. |
+| **Right-arm controller** | Uses real-time IK and hybrid force/position control to follow the stroke and target approximately 3 N of normal contact force. |
+| **Task coordination** | Synchronizes brush descent and squatting; pauses the stroke when tracking or contact conditions are not met. |
 
-## What this project demonstrates
-
-- Adapting locomotion and arm-disturbance training to Isaac Lab's manager-based environments.
-- Explicit joint-order mapping for a 23DoF embodiment, including robot limits, PD gains, contact sensors and virtual foot reference points.
-- Decoupled control: a 13-action policy controls legs and waist yaw; an independent trajectory generator drives the 10 arm joints.
-- Staged velocity, squat-height, arm-motion and push curricula; symmetry augmentation and loss; resumable curriculum and entropy schedules.
-- A reproducible evaluation pipeline with fixed commands, first-fall masking, explicit failure counts and verified trajectory replay.
-
-This is a **learning and engineering portfolio** focused on simulation adaptation, training and evaluation for the G1 23DoF robot. Implementation details and physical differences are documented in [Architecture](docs/ARCHITECTURE.md).
-
-## Included task
-
-| Task ID | Policy action | Role |
-|---|---:|---|
-| `Unitree-G1-23dof-Duet-Velocity` | 13 | Legs + waist locomotion under 10-joint arm disturbances and height commands |
-
-Observations: **71 actor / 96 critic**, single-frame, no HIM encoder. Actor and critic use MLPs `[512, 256, 128]` with ELU and observation normalization.
+Controller details and source links: [Wall-painting guide](docs/WALL_PAINT.md).
 
 ## Installation
 
-First install **Isaac Sim 5.1.0 and Isaac Lab 2.3.2 with Python 3.11**, following the [Isaac Lab installation guide](https://isaac-sim.github.io/IsaacLab/v2.3.0/source/setup/installation/pip_installation.html) and selecting the [v2.3.2 release](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2). Then clone this repository outside the Isaac Lab directory:
+First configure **Isaac Sim 5.1.0, Isaac Lab 2.3.2 and Python 3.11**, following the [Isaac Lab installation guide](https://isaac-sim.github.io/IsaacLab/v2.3.0/source/setup/installation/pip_installation.html) and selecting [v2.3.2](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2). Clone this repository outside the Isaac Lab directory:
 
 ```bash
 git clone https://github.com/yezheng04/unitree-g1-23dof-decoupled-control.git
 cd unitree-g1-23dof-decoupled-control
 ```
 
-Create the project environment from your configured Isaac Lab environment (replace `env_isaaclab` with its actual name):
+Create the project environment from your configured Isaac Lab environment. Replace `env_isaaclab` with its actual name:
 
 ```bash
 conda create -n g1-23dof --clone env_isaaclab -y
@@ -56,75 +55,109 @@ python -m pip install -r requirements-runtime.txt -e .
 python scripts/setup/download_assets.py
 ```
 
-The clone includes all project source code. The download script fetches the robot assets and **checkpoint 22000** with its metadata. Full videos, including both wall-painting views, are optional: use `python scripts/setup/download_assets.py --videos` or select individual files in [Downloads](docs/ARTIFACTS.md).
-
-## Training
+The clone includes all source code. The script downloads robot assets, **checkpoint 22000** and its metadata, with SHA256 verification. Full videos are optional:
 
 ```bash
-# Quick installation check
-python scripts/rsl_rl/train_duet.py --headless --num_envs 64 --max_iterations 2 --offline --run_name smoke
-# Full training
-wandb login
-python scripts/rsl_rl/train_duet.py --headless
+python scripts/setup/download_assets.py --videos
 ```
 
-## Measured results
+Only running MuJoCo? A standalone Python 3.11 setup is also documented in [Deploy](docs/DEPLOY.md#1-环境和模型导出); it does not require Isaac Sim.
 
-The full run completed **25001 PPO updates** on one RTX 5080. The published quantitative evaluation currently covers **checkpoint 22000**, not the final checkpoint.
+## Run wall painting
 
-| Test | Command | Measured mean |
-|---|---:|---:|
-| Forward | 0.50 m/s | 0.533 m/s |
-| Forward with arm motion | 0.50 m/s | 0.496 m/s |
-| Backward | −0.30 m/s | −0.147 m/s |
-| Turn in place, left / right | ±0.30 rad/s | +0.209 / −0.201 rad/s |
-| Squat height | 0.38 m | 0.382 m |
-| Deep squat height | 0.24 m | 0.270 m |
+After installation, run from the repository root:
 
-## Code map
-
-```text
-source/unitree_rl_lab/unitree_rl_lab/
-  paths.py                       # Portable assets and USD cache
-  tasks/locomotion/robots/g1/
-    common/                      # Robot, contacts and simulation support; no registered task
-    duet_velocity/               # 13+10 control, rewards, curricula and runner
-scripts/
-  setup/                         # Pinned robot-asset download with SHA256 checks
-  rsl_rl/                        # Train and play entry points
-  evaluation/                    # Fixed-command evaluation and offline replay
-  validation/                    # Source checks and GPU integration validation
-deploy/                          # Policy export, MuJoCo, wall-painting controllers and HG DDS control
-docs/                            # Installation, architecture and demo guides
-results/                         # Small, sanitized evaluation and completion evidence
-licenses/                        # Retained third-party license texts
+```bash
+python -m pip install -r requirements-demo.txt
+python -m deploy.export_policy --checkpoint artifacts/checkpoints/model_22000.pt
+MUJOCO_GL=egl python -m deploy.wall_paint --record \
+  --output outputs/wall_paint/continuous_demo
 ```
+
+The command runs the complete task and writes **two MP4s**, a preview image, `result.json` and `trace.npz` into the output directory. A completed run reports `success: true` and `stage: DONE` in `result.json`.
+
+Use `python -m deploy.wall_paint --viewer` for an interactive window. Region dimensions, roller settings and control details are in the [demo guide](docs/WALL_PAINT.md).
 
 ## Deploy
 
-[Mobile wall-painting demo](docs/WALL_PAINT.md): use checkpoint 22000 and a 20 cm roller to paint a 60 × 48 cm region in continuous downward strokes while squatting, standing and repositioning between columns.
-
-Standalone deployment tools support **MuJoCo sim2sim** and an **experimental G1 EDU 23DoF HG DDS controller**. Export the checkpoint with its observation normalization before deployment. Use Python 3.11; see [environment setup and full deployment guide](docs/DEPLOY.md).
+After exporting the policy above, test locomotion in **MuJoCo sim2sim**:
 
 ```bash
-python -m pip install -r requirements-deploy.txt
-python -m deploy.export_policy --checkpoint artifacts/checkpoints/model_22000.pt
-# Actual MuJoCo physics; omit --headless to open the viewer.
 python -m deploy.sim2sim --headless --vx 0.5 --duration 18
-# Hardware controller's default mode: offline inference, no DDS connection.
-python -m deploy.sim2real
 ```
 
-For hardware, install `deploy/requirements-hardware.txt`, confirm the network interface and IMU frame, and begin with a read-only check:
+Omit `--headless` to open the viewer. The export produces a normalized TorchScript actor and control metadata; the original `.pt` checkpoint remains available for resumed training.
+
+<details>
+<summary><strong>G1 EDU 23DoF hardware controller</strong></summary>
+
+An experimental HG DDS locomotion controller is included. It has offline validation; the wall-painting controller has not been deployed on hardware. Follow the [hardware setup guide](docs/DEPLOY.md#3-sim2realg1-edu-23dof) before using the networked modes.
 
 ```bash
+# Offline inference; no robot connection.
+python -m deploy.sim2real
+# After installing the SDK and checking the actual network interface and IMU frame:
 python -m deploy.sim2real --read-only --interface YOUR_ROBOT_NIC --imu-frame pelvis --duration 10
-# After the setup and operator checks in docs/DEPLOY.md:
 python -m deploy.sim2real --execute --interface YOUR_ROBOT_NIC --imu-frame pelvis
 ```
 
-Hold L1 and press Start to move to the default pose; keep L1 held and press A to start the policy. B/Select or releasing L1 requests a latched damping stop. Motion-service takeover requires an explicit `--release-mode`.
+Replace `YOUR_ROBOT_NIC` with the robot-facing interface. Hold **L1 + Start** to enter the default pose, then keep **L1** held and press **A** to start the policy. Releasing L1 or pressing **B / Select** requests a latched damping stop. Motion-service takeover requires `--release-mode`.
 
-## Acknowledgments
+</details>
+
+## Training
+
+The Isaac Lab environment is required for training. From the activated project environment:
+
+```bash
+# Two-update installation check.
+python scripts/rsl_rl/train_duet.py --headless --num_envs 64 \
+  --max_iterations 2 --offline --run_name smoke
+# Full training without a W&B account.
+python scripts/rsl_rl/train_duet.py --headless --offline
+```
+
+For online logging, run `wandb login` and omit `--offline`. [Resume and playback commands](docs/INSTALL.md#training-and-playback) are documented separately.
+
+<a id="included-task"></a>
+
+<details>
+<summary>Task and policy configuration</summary>
+
+Task ID: `Unitree-G1-23dof-Duet-Velocity`. The actor has **71 observations / 13 actions**; the critic has **96 observations**. Both use `[512, 256, 128]` MLPs with ELU and observation normalization. Training combines velocity, squat-height, arm-motion and push curricula with symmetry augmentation and loss. See [Architecture](docs/ARCHITECTURE.md).
+
+</details>
+
+## Locomotion preview
+
+<details>
+<summary>Watch walking, squatting and arm-disturbance examples</summary>
+
+![Checkpoint 22000 locomotion and squat replay](docs/media/demo.gif)
+
+This preview renders recorded **Isaac Lab / PhysX trajectories** offline; the wall-painting demo above runs a MuJoCo physics loop. [Checkpoint and three full locomotion videos](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/releases/tag/v0.1.0-22000).
+
+</details>
+
+## Documentation
+
+| Start here | Contents |
+|---|---|
+| [Wall painting](docs/WALL_PAINT.md) | Task parameters, controller behavior and code entry points |
+| [Installation](docs/INSTALL.md) | Environment, training, resume and playback |
+| [Deployment](docs/DEPLOY.md) | Export, MuJoCo and the G1 EDU hardware interface |
+| [Models and videos](docs/ARTIFACTS.md) | Release files, checksums and optional downloads |
+| [Architecture](docs/ARCHITECTURE.md) | Observation/action layout and control design |
+
+<a id="code-map"></a>
+<a id="measured-results"></a>
+
+Explore the [training source](source/unitree_rl_lab/unitree_rl_lab/tasks/locomotion/robots/g1/duet_velocity), [deployment controllers](deploy), [recorded results](results) or [changelog](CHANGELOG.md). For questions or reproducible problems, [open an issue](https://github.com/yezheng04/unitree-g1-23dof-decoupled-control/issues).
+
+## License and acknowledgments
+
+<a id="acknowledgments"></a>
+
+See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and retained [license texts](licenses) for the Apache-2.0 and BSD-3-Clause terms that apply to the included components.
 
 Thanks to [DUET](https://github.com/bae-air-lab/DUET) and [HOMIE](https://github.com/InternRobotics/OpenHomie) for their open-source work.
